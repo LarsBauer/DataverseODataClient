@@ -1,5 +1,14 @@
 # Dataverse OData Client
 
+> [!WARNING]
+> **This project is no longer maintained and has known vulnerable dependencies.**
+>
+> When I originally created this package, Microsoft's `ServiceClient` for Dataverse was fairly limited in functionality, and wrapping [Simple.OData.Client](https://github.com/simple-odata-client/Simple.OData.Client) felt like the best approach. Since then, the official `ServiceClient` has matured significantly — and Simple.OData.Client itself is no longer actively maintained.
+>
+> On top of that, this package currently depends on outdated and vulnerable versions of `Azure.Identity` and `Microsoft.AspNetCore`, and targets the end-of-life .NET 6 framework.
+>
+> For these reasons, I have decided to discontinue this project. Please consider switching to my new project: **[dataverse-serviceclient-extensions](https://github.com/LarsBauer/dataverse-serviceclient-extensions)**.
+
 [![Build status](https://github.com/LarsBauer/DataverseODataClient/actions/workflows/dotnet.yml/badge.svg)](https://github.com/LarsBauer/DataverseODataClient/actions/workflows/dotnet.yml)
 [![codecov](https://codecov.io/gh/LarsBauer/DataverseODataClient/branch/main/graph/badge.svg?token=C0Y1VMP7YA)](https://codecov.io/gh/LarsBauer/DataverseODataClient)
 [![NuGet Badge](https://buildstats.info/nuget/BauerApps.DataverseODataClient)](https://www.nuget.org/packages/BauerApps.DataverseODataClient/)
@@ -87,14 +96,14 @@ namespace DataverseODataClient.Sample.Controllers
 
 You can configure Dataverse OData Client using `DataverseODataClientOptions`
 
-| Option                  | Required | Description                                                                                                                                                                                                                                          |
-| ----------------------- | :------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| OrganizationUrl         |    ✔     | The base url of your Dataverse organization                                                                                                                                                                                                          |
-| ManagedIdentityClientId |          | When using a Azure user-assigned [managed identity](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview) for authentication you have to specify the client id of the corresponding managed identity. |
+| Option                  | Required | Description                                                                                                                                                  |
+| ----------------------- | :------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| OrganizationUrl         |    ✔     | The base url of your Dataverse organization                                                                                                                   |
+| ManagedIdentityClientId |          | When using a Azure user-assigned [managed identity](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview) for authentication, provide the client id |
 
 ### Correlation Id
 
-It is possible to pass a correlation id to Dataverse by registering a implementation of `ICorrelationIdProvider`. The id is then available as `tag` parameter in the shared variables. See Dataverse [docs](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/understand-the-data-context#passing-a-shared-variable-from-the-api) for details.
+It is possible to pass a correlation id to Dataverse by registering a implementation of `ICorrelationIdProvider`. The id is then available as `tag` parameter in the shared variables. See Dataverse documentation for more information.
 
 ```csharp
 // sample correlation id provider
